@@ -54,7 +54,7 @@ CyberTrack/
 
 1. Clone or download the CyberTrack repository.
 2. Open the project in IntelliJ IDEA.
-3. Open `src/Main.java`.
+3. Open `Open src/main/java/Main.java`.
 4. Run the `Main` class.
 
 ## Project Documentation
