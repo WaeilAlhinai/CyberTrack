@@ -129,4 +129,8 @@ public class Incident {
                         "SYS-DEFAULT", "Unspecified System",
                         "Other", "Unassigned"));
     }
+
+    public void markInProgress() {
+        this.status = "In Progress";
+    }
 }
