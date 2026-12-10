@@ -96,6 +96,3 @@ CyberTrack 1.0.0-rc1
 
 This is a release candidate for the final project submission.
 
-## AI Disclosure
-
-AI assistance was used during development for programming guidance, debugging support, documentation preparation, and test development.
