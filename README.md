@@ -1,87 +1,101 @@
-## Milestone 9 – Graphs and Network Connectivity
+# CyberTrack
 
-### Overview
+## Overview
 
-Milestone 9 adds a graph-based component to CyberTrack to represent communication connections between affected computer systems.
+CyberTrack is a Java-based incident management application designed to organize, search, prioritize, and track cybersecurity incidents.
 
-The graph allows the application to examine network relationships, traverse connected systems, and find paths between systems.
+The application demonstrates several data structures and algorithms through an interactive console menu.
 
-### Graph Design
+## Features
 
-- **Vertices:** Affected computer systems identified by system IDs.
-- **Edges:** Communication connections between systems.
-- **Graph type:** Undirected.
-- **Edge type:** Unweighted.
-- **Representation:** Adjacency list.
-- **Duplicate vertices:** Not allowed.
-- **Duplicate edges:** Not allowed.
-- **Self-loops:** Not allowed.
+- Create, view, update, search, and remove incidents.
+- Store and retrieve incidents using an ArrayList and HashMap.
+- Search incidents using sequential and binary search.
+- Sort incidents using selection sort and merge sort.
+- Process incidents using a FIFO queue.
+- Prioritize incidents using a priority queue.
+- Organize incidents using a binary search tree.
+- Represent affected computer systems using an undirected graph.
+- Traverse network connections using BFS and DFS.
+- Find shortest paths between connected systems.
 
-The adjacency-list representation is appropriate because CyberTrack models a network where systems generally have fewer connections than the maximum possible number of connections.
+## Technologies
 
-### Implemented Features
+- Java 21
+- IntelliJ IDEA
+- JUnit 5
 
-- Add and remove vertices.
-- Add and remove edges.
-- Check whether vertices and edges exist.
-- Retrieve neighboring systems.
-- Count vertices and edges.
-- Breadth-first search (BFS).
-- Depth-first search (DFS).
-- Shortest path using BFS.
-- Handle cycles and disconnected components.
-- Synchronize graph vertices with affected systems in the incident collection.
+## Project Structure
 
-### Traversal Algorithms
+```text
+CyberTrack/
+├── src/
+│   ├── main/
+│   │   └── java/
+│   └── test/
+│       └── java/
+├── docs/
+│   ├── Milestone10_Traceability_Matrix.md
+│   ├── Milestone10_Architecture_Design.md
+│   ├── Milestone10_Performance_Analysis.md
+│   └── Milestone10_Quality_Review.md
+└── README.md
+```
 
-BFS uses a queue and visits connected systems by increasing distance from the starting system.
+## Requirements
 
-DFS uses recursion to explore a branch before backtracking.
+- Java Development Kit (JDK) 21 or later.
+- IntelliJ IDEA or another Java IDE.
+- JUnit 5 configured for running automated tests.
 
-Both algorithms use a visited set to prevent repeated processing and visit neighbors in ascending system-ID order.
+## How to Run
 
-### Path Analysis
+1. Open the CyberTrack project in IntelliJ IDEA.
+2. Make sure the project SDK is set to Java 21.
+3. Open `Main.java` under `src/main/java`.
+4. Right-click inside the file.
+5. Select **Run 'Main.main()'**.
+6. Follow the console menu to use the application.
 
-CyberTrack uses BFS to find the shortest path between two systems by number of edges.
+## How to Run Tests
 
-If the destination cannot be reached, the method returns an empty path.
+1. Open the `src/test/java` folder.
+2. Make sure JUnit 5 is configured.
+3. Right-click the test folder.
+4. Select **Run 'All Tests'**.
 
-### Testing
+Individual test classes can also be run separately.
 
-The complete automated test suite passed:
+## Documentation
 
-- 142 tests executed.
-- 142 tests passed.
-- 0 failures.
-- Exit code 0.
+Additional project documentation is available in the `docs` folder:
 
-The new graph tests cover graph operations, duplicate handling, BFS, DFS, cycles, disconnected systems, shortest paths, and invalid inputs.
+- Requirements traceability matrix.
+- Architecture and data-structure decisions.
+- Performance analysis and optimization evidence.
+- Quality, security, reliability, and known limitations review.
 
-### Performance Investigation
+## Testing
 
-BFS and DFS were evaluated using five graph sizes:
+The project includes automated tests from previous milestones and 12 additional release-focused integration tests.
 
-100, 250, 500, 750, and 1,000 vertices.
+All 12 new release-focused tests passed.
 
-Both sparse and dense graph conditions were tested with three trials per condition.
+The complete test suite should be run before the final release.
 
-Raw measurements are stored in `docs/CyberTrack_Graph_Performance.csv`.
+## Known Limitations
 
-The performance chart and complexity analysis are included in the documentation folder.
+- Application data is not permanently stored after closing the program.
+- User authentication and authorization are not implemented.
+- Queue synchronization and incident status consistency have documented improvement opportunities.
+- An unbalanced binary search tree can reduce performance.
 
-### Milestone 9 Files
+## Version
 
-- `SystemGraph.java`
-- `SystemGraphService.java`
-- `SystemGraphDemo.java`
-- `GraphPerformance.java`
-- `SystemGraphTest.java`
-- `docs/Milestone9GraphRequirement.md`
-- `docs/Milestone9GraphDiagram.md`
-- `docs/CyberTrack_Graph_Performance.csv`
-- `docs/CyberTrack_Graph_Performance_Chart.png`
-- `docs/CyberTrack_Milestone9_Performance_Complexity_Analysis.docx`
+CyberTrack 1.0.0-rc1
 
-### Conclusion
+This is a release candidate for the final project submission.
 
-The graph component supplements CyberTrack's existing data structures by providing network connectivity and path analysis. It allows the application to represent relationships that cannot be handled as effectively by a simple list, hash map, tree, or priority queue.
+## AI Disclosure
+
+AI assistance was used during development for programming guidance, debugging support, documentation preparation, and test development.
