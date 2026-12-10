@@ -1,76 +1,101 @@
-# CyberTrack
+# Milestone 5 – Searching, Sorting, and Performance
 
-**A Java-based Cybersecurity Incident Management System.**
+## Overview
 
-## Project Overview
+CyberTrack is a Java-based cybersecurity incident management application. This milestone adds searching and sorting algorithms to help users locate and organize cybersecurity incidents.
 
-CyberTrack is a console-based Java application designed to manage simulated cybersecurity incidents.
+## Search Algorithms
 
-The application will allow users to create, view, search, update, and organize cybersecurity incident records.
+CyberTrack implements two search algorithms:
 
-This project is being developed as part of a progressive software development course across ten milestones.
+- **Sequential Search:** Examines incidents one at a time until the requested incident ID is found.
+- **Binary Search:** Searches incidents by ID using an ordered collection. The implementation validates the ordering before searching.
 
-## Main Features
+Both algorithms return the matching Incident object or null when no match is found.
 
-- Add and manage cybersecurity incidents.
-- View all recorded incidents.
-- Search incidents by ID.
-- Update incident severity and status.
-- Sort incidents by severity.
-- Track incident history.
+## Sorting Algorithms
 
-## Technologies
+CyberTrack implements two sorting algorithms:
 
-- Java 21
-- IntelliJ IDEA
-- Git
-- GitHub
+- **Selection Sort:** Organizes incidents by selecting the next highest-priority incident.
+- **Merge Sort:** Uses divide-and-conquer to organize incidents efficiently.
+
+Both algorithms use the same comparison rule:
+
+1. Critical
+2. High
+3. Medium
+4. Low
+
+Incidents with equal severity are ordered by ID in ascending alphabetical order.
+
+Both sorting algorithms operate on copies of the collection so the original incident data is preserved.
+
+## Automated Testing
+
+Automated tests are implemented using JUnit 5.
+
+The tests cover:
+
+- Sequential and binary searching
+- First, middle, and last search positions
+- Missing incidents
+- Empty and single-element collections
+- Duplicate search keys
+- Invalid input
+- Selection and merge sorting
+- Different input arrangements
+- Duplicate priorities
+- Original collection preservation
+- Equivalent sorting results
+
+The test execution evidence for this milestone shows **23 tests passed**.
+
+## Performance Experiment
+
+The performance experiment compares both search algorithms and both sorting algorithms.
+
+Input sizes:
+
+- 100 incidents
+- 500 incidents
+- 1,000 incidents
+- 2,000 incidents
+- 3,000 incidents
+
+Each condition was measured in three trials.
+
+Performance evidence is stored in the `docs` folder:
+
+- `CyberTrack_Search_Performance.png`
+- `CyberTrack_Sort_Performance.png`
+- `CyberTrack_Performance_Averages.csv`
+
+## Complexity Summary
+
+| Algorithm | Time Complexity |
+|---|---|
+| Sequential Search | O(n) |
+| Binary Search | O(log n), excluding sortedness validation |
+| Selection Sort | O(n²) |
+| Merge Sort | O(n log n) |
+
+The current binary search implementation performs an additional sortedness validation, which makes the complete operation O(n) in the worst case.
 
 ## Project Structure
 
-```text
-CyberTrack/
-├── docs/
-│   ├── ProjectProposal.md
-│   ├── ScopeAndFeatures.md
-│   └── DevelopmentPlan.md
-├── src/
-│   ├── Main.java
-│   ├── main/java/
-│   └── test/java/
-├── README.md
-├── .gitignore
-└── CyberTrack.iml
-```
+- `src/main/java` – Application source code.
+- `src/test/java` – Automated test classes.
+- `docs` – Requirements, analysis, reports, and performance evidence.
 
-## Getting Started
+## Running the Project
 
-### Requirements
+Open the project in IntelliJ IDEA using Java 21.
 
-- Java Development Kit (JDK) 21 or later.
-- IntelliJ IDEA or another Java IDE.
+Run the `Main` class to start the CyberTrack application.
 
-### Running the Application
+Run the JUnit test classes to execute the automated tests.
 
-1. Clone or download the CyberTrack repository.
-2. Open the project in IntelliJ IDEA.
-3. Open `Open src/main/java/Main.java`.
-4. Run the `Main` class.
+## Repository
 
-## Project Documentation
-
-Additional project information is available in the `docs` folder:
-
-- Project Proposal
-- Scope and Features
-- Development Plan
-
-## Project Status
-
-**Current Stage:** Milestone 1 – Project Foundation
-
-CyberTrack is currently in its initial development stage. More features and data structures will be implemented throughout the remaining milestones.
-
-## Author
-
-Waeil Al Hinai
+GitHub: https://github.com/WaeilAlhinai/CyberTrack

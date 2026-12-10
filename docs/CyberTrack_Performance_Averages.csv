@@ -1,0 +1,6 @@
+Input size,"Sequential search average (ns), missing","Binary search average (ns), missing","Selection sort average (ns), random","Merge sort average (ns), random"
+100,23833.33,45766.67,3744266.67,435533.33
+500,46366.67,86400.0,16187033.33,659466.67
+1000,94766.67,152400.0,22278766.67,955900.0
+2000,215933.33,423400.0,43290233.33,773166.67
+3000,288666.67,472133.33,92530733.33,978933.33
