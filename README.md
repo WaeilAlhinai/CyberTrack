@@ -1,30 +1,43 @@
+## Milestone 8 – Priority-Based Incident Processing
 
-## Milestone 7 – Binary Search Tree
+### Overview
+Milestone 8 adds priority-based processing to CyberTrack using Java's PriorityQueue. This allows cybersecurity incidents to be processed according to severity instead of only their arrival order.
 
-CyberTrack now includes a Binary Search Tree (BST) for organizing incidents by unique incident ID.
+### Priority Rules
+Incidents are processed in this order:
+1. CRITICAL
+2. HIGH
+3. MEDIUM
+4. LOW
 
-### Features
-- Insert incidents into the BST.
-- Retrieve incidents by ID.
-- Reject duplicate IDs.
-- Remove incidents.
-- Perform inorder, preorder, and postorder traversals.
-- Calculate tree size and height.
-- Check whether the tree is empty.
-- Maintain consistency with the existing incident collection.
+When incidents have the same severity, the incident submitted first is processed first.
+
+### Implementation
+The `PriorityIncidentQueue` class supports:
+- Submitting incidents.
+- Inspecting the next incident.
+- Processing and removing the highest-priority incident.
+- Updating incident priority.
+- Tracking pending incidents.
+- Clearing the queue.
+- Preventing duplicate submissions.
+
+The priority queue works with the existing CyberTrack incident collection and stores references to the original incident objects.
 
 ### Testing
-The project includes automated tree tests and regression tests. The complete test suite passed with 104 tests.
+Automated JUnit tests verify priority ordering, equal-priority handling, priority updates, duplicate prevention, empty queue behavior, and other queue operations.
 
-### Performance Investigation
-The BST performance experiment compares ascending, descending, and randomized insertion orders using five input sizes and three trials.
+The complete project test suite passed with **119 tests and 0 failures**.
 
-Performance evidence:
-- `docs/CyberTrack_Tree_Performance.csv`
-- `docs/CyberTrack_Tree_Height_Chart.png`
-- `docs/CyberTrack_Tree_Search_Performance_Chart.png`
+### Performance Analysis
+The priority queue was compared with an unsorted ArrayList using five input sizes and three trials per size.
 
-### Analysis
-The experiment demonstrates that insertion order affects BST height and search performance. Randomized insertion produced much shorter trees than ascending or descending insertion.
+The experiment measured insertion, inspection, removal, and a complete processing workload.
 
-See `docs/CyberTrack_Milestone7_Performance_Complexity_Analysis_With_Test_Evidence.docx` for the full analysis.
+Performance results are available in:
+- `docs/CyberTrack_Priority_Performance.csv`
+- `docs/CyberTrack_Priority_Performance_Chart.png`
+- `docs/CyberTrack_Milestone8_Performance_Complexity_Analysis.docx`
+
+### Conclusion
+The PriorityQueue is suitable for CyberTrack because it efficiently retrieves the most urgent pending incident. It supplements the existing data structures while preserving arrival order among incidents with equal severity.
