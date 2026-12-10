@@ -1,10 +1,24 @@
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 
 public class IncidentCollection {
+
     private final ArrayList<Incident> incidents = new ArrayList<>();
+    private final Map<String, Incident> incidentIndex = new HashMap<>();
+
+    // Normalize IDs so lookup remains case-insensitive.
+    private String normalizeId(String id) {
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException("ID cannot be empty.");
+        }
+
+        return id.trim().toLowerCase(Locale.ROOT);
+    }
 
     // Add an incident while preventing duplicate IDs.
     public boolean addIncident(Incident incident) {
@@ -12,27 +26,25 @@ public class IncidentCollection {
             throw new IllegalArgumentException("Incident cannot be null.");
         }
 
-        if (getById(incident.getId()) != null) {
+        String key = normalizeId(incident.getId());
+
+        if (incidentIndex.containsKey(key)) {
             return false;
         }
 
         incidents.add(incident);
+        incidentIndex.put(key, incident);
         return true;
     }
 
-    // Retrieve an incident using its ID.
+    // Retrieve an incident using its ID through the HashMap.
     public Incident getById(String id) {
-        if (id == null || id.isBlank()) {
-            throw new IllegalArgumentException("ID cannot be empty.");
-        }
+        return incidentIndex.get(normalizeId(id));
+    }
 
-        for (Incident incident : incidents) {
-            if (incident.getId().equalsIgnoreCase(id.trim())) {
-                return incident;
-            }
-        }
-
-        return null;
+    // Check whether an incident ID exists.
+    public boolean containsId(String id) {
+        return incidentIndex.containsKey(normalizeId(id));
     }
 
     // Retrieve an incident using its position.
@@ -54,9 +66,10 @@ public class IncidentCollection {
         return true;
     }
 
-    // Remove an incident using its ID.
+    // Remove an incident from both structures.
     public boolean removeIncident(String id) {
-        Incident incident = getById(id);
+        String key = normalizeId(id);
+        Incident incident = incidentIndex.remove(key);
 
         if (incident == null) {
             return false;
@@ -104,10 +117,16 @@ public class IncidentCollection {
     }
 
     public int size() {
-        return incidents.size();
+        return incidentIndex.size();
     }
 
     public boolean isEmpty() {
-        return incidents.isEmpty();
+        return incidentIndex.isEmpty();
+    }
+
+    // Remove all incidents from both structures.
+    public void clear() {
+        incidents.clear();
+        incidentIndex.clear();
     }
 }

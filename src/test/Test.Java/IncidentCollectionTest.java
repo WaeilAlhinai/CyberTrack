@@ -188,4 +188,147 @@ public class IncidentCollectionTest {
         assertThrows(IllegalArgumentException.class,
                 () -> collection.getById(""));
     }
+
+    // Milestone 6 HashMap Tests
+
+    @Test
+    void testContainsExistingId() {
+        IncidentCollection collection = new IncidentCollection();
+        collection.addIncident(createIncident("INC-001"));
+
+        assertTrue(collection.containsId("INC-001"));
+    }
+
+    @Test
+    void testContainsMissingId() {
+        IncidentCollection collection = new IncidentCollection();
+
+        assertFalse(collection.containsId("INC-999"));
+    }
+
+    @Test
+    void testCaseInsensitiveRetrieval() {
+        IncidentCollection collection = new IncidentCollection();
+        collection.addIncident(createIncident("INC-001"));
+
+        assertNotNull(collection.getById("inc-001"));
+    }
+
+    @Test
+    void testRetrievalWithWhitespace() {
+        IncidentCollection collection = new IncidentCollection();
+        collection.addIncident(createIncident("INC-001"));
+
+        assertNotNull(collection.getById(" INC-001 "));
+    }
+
+    @Test
+    void testRejectDuplicateIdWithDifferentCase() {
+        IncidentCollection collection = new IncidentCollection();
+        collection.addIncident(createIncident("INC-001"));
+
+        assertFalse(collection.addIncident(createIncident("inc-001")));
+        assertEquals(1, collection.size());
+    }
+
+    @Test
+    void testRemovedIncidentCannotBeRetrieved() {
+        IncidentCollection collection = new IncidentCollection();
+        collection.addIncident(createIncident("INC-001"));
+
+        collection.removeIncident("INC-001");
+
+        assertNull(collection.getById("INC-001"));
+        assertFalse(collection.containsId("INC-001"));
+    }
+
+    @Test
+    void testRemoveCaseInsensitiveId() {
+        IncidentCollection collection = new IncidentCollection();
+        collection.addIncident(createIncident("INC-001"));
+
+        assertTrue(collection.removeIncident("inc-001"));
+        assertTrue(collection.isEmpty());
+    }
+
+    @Test
+    void testClearRemovesAllIncidents() {
+        IncidentCollection collection = new IncidentCollection();
+        collection.addIncident(createIncident("INC-001"));
+        collection.addIncident(createIncident("INC-002"));
+
+        collection.clear();
+
+        assertTrue(collection.isEmpty());
+        assertEquals(0, collection.size());
+        assertNull(collection.getById("INC-001"));
+    }
+
+    @Test
+    void testSizeUpdatesAfterRemoval() {
+        IncidentCollection collection = new IncidentCollection();
+        collection.addIncident(createIncident("INC-001"));
+        collection.addIncident(createIncident("INC-002"));
+
+        collection.removeIncident("INC-001");
+
+        assertEquals(1, collection.size());
+    }
+
+    @Test
+    void testMapAndListReferenceSameIncident() {
+        IncidentCollection collection = new IncidentCollection();
+        Incident incident = createIncident("INC-001");
+
+        collection.addIncident(incident);
+
+        assertSame(incident, collection.getById("INC-001"));
+        assertSame(incident, collection.getAll().get(0));
+    }
+
+    @Test
+    void testUpdateKeepsIncidentRetrievable() {
+        IncidentCollection collection = new IncidentCollection();
+        collection.addIncident(createIncident("INC-001"));
+
+        collection.updateIncident(
+                "INC-001", "Updated Title", "Malware",
+                IncidentSeverity.CRITICAL, "Updated description");
+
+        assertNotNull(collection.getById("INC-001"));
+        assertEquals("Updated Title",
+                collection.getById("INC-001").getTitle());
+    }
+
+    @Test
+    void testDuplicateDoesNotReplaceOriginalIncident() {
+        IncidentCollection collection = new IncidentCollection();
+        Incident original = createIncident("INC-001");
+        collection.addIncident(original);
+
+        collection.addIncident(createIncident("INC-001"));
+
+        assertSame(original, collection.getById("INC-001"));
+    }
+
+    @Test
+    void testNullSearchId() {
+        IncidentCollection collection = new IncidentCollection();
+
+        assertThrows(IllegalArgumentException.class,
+                () -> collection.getById(null));
+    }
+
+    @Test
+    void testLargeNumberOfIncidents() {
+        IncidentCollection collection = new IncidentCollection();
+
+        for (int i = 0; i < 1000; i++) {
+            collection.addIncident(createIncident("INC-" + i));
+        }
+
+        assertEquals(1000, collection.size());
+        assertNotNull(collection.getById("INC-500"));
+        assertNotNull(collection.getById("INC-999"));
+    }
 }
