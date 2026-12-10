@@ -10,17 +10,15 @@ public class IncidentCollection {
 
     private final ArrayList<Incident> incidents = new ArrayList<>();
     private final Map<String, Incident> incidentIndex = new HashMap<>();
+    private final IncidentTree incidentTree = new IncidentTree();
 
-    // Normalize IDs so lookup remains case-insensitive.
     private String normalizeId(String id) {
         if (id == null || id.isBlank()) {
             throw new IllegalArgumentException("ID cannot be empty.");
         }
-
         return id.trim().toLowerCase(Locale.ROOT);
     }
 
-    // Add an incident while preventing duplicate IDs.
     public boolean addIncident(Incident incident) {
         if (incident == null) {
             throw new IllegalArgumentException("Incident cannot be null.");
@@ -34,25 +32,23 @@ public class IncidentCollection {
 
         incidents.add(incident);
         incidentIndex.put(key, incident);
+        incidentTree.insert(incident);
+
         return true;
     }
 
-    // Retrieve an incident using its ID through the HashMap.
     public Incident getById(String id) {
         return incidentIndex.get(normalizeId(id));
     }
 
-    // Check whether an incident ID exists.
     public boolean containsId(String id) {
         return incidentIndex.containsKey(normalizeId(id));
     }
 
-    // Retrieve an incident using its position.
     public Incident getAt(int index) {
         return incidents.get(index);
     }
 
-    // Update an existing incident.
     public boolean updateIncident(String id, String title, String type,
                                   IncidentSeverity severity,
                                   String description) {
@@ -66,7 +62,6 @@ public class IncidentCollection {
         return true;
     }
 
-    // Remove an incident from both structures.
     public boolean removeIncident(String id) {
         String key = normalizeId(id);
         Incident incident = incidentIndex.remove(key);
@@ -76,15 +71,14 @@ public class IncidentCollection {
         }
 
         incidents.remove(incident);
+        incidentTree.remove(key);
         return true;
     }
 
-    // Return a read-only view of the collection.
     public List<Incident> getAll() {
         return Collections.unmodifiableList(incidents);
     }
 
-    // Display all incidents.
     public String displayAll() {
         if (incidents.isEmpty()) {
             return "No incidents registered.";
@@ -99,7 +93,6 @@ public class IncidentCollection {
         return result.toString();
     }
 
-    // Count incidents with a particular severity.
     public int countBySeverity(IncidentSeverity severity) {
         if (severity == null) {
             throw new IllegalArgumentException("Severity cannot be null.");
@@ -116,6 +109,48 @@ public class IncidentCollection {
         return count;
     }
 
+    // Milestone 7 tree operations
+
+    public Incident getFromTree(String id) {
+        return incidentTree.search(id);
+    }
+
+    public boolean treeContains(String id) {
+        return incidentTree.contains(id);
+    }
+
+    public List<Incident> getTreeInorder() {
+        return incidentTree.inorderTraversal();
+    }
+
+    public List<Incident> getTreePreorder() {
+        return incidentTree.preorderTraversal();
+    }
+
+    public List<Incident> getTreePostorder() {
+        return incidentTree.postorderTraversal();
+    }
+
+    public List<Incident> getTreeLevelOrder() {
+        return incidentTree.levelOrderTraversal();
+    }
+
+    public int getTreeHeight() {
+        return incidentTree.height();
+    }
+
+    public int getTreeSize() {
+        return incidentTree.size();
+    }
+
+    public Incident getMinimumIncident() {
+        return incidentTree.minimum();
+    }
+
+    public Incident getMaximumIncident() {
+        return incidentTree.maximum();
+    }
+
     public int size() {
         return incidentIndex.size();
     }
@@ -124,9 +159,9 @@ public class IncidentCollection {
         return incidentIndex.isEmpty();
     }
 
-    // Remove all incidents from both structures.
     public void clear() {
         incidents.clear();
         incidentIndex.clear();
+        incidentTree.clear();
     }
 }

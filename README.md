@@ -1,41 +1,30 @@
-## Milestone 6 – Hashing, Sets, and Maps
 
-### Overview
-Milestone 6 introduces a Java HashMap to improve incident retrieval in CyberTrack.
+## Milestone 7 – Binary Search Tree
 
-The HashMap uses incident IDs as keys and Incident objects as values. It works alongside the existing ArrayList, keeping both structures synchronized when incidents are added or removed.
+CyberTrack now includes a Binary Search Tree (BST) for organizing incidents by unique incident ID.
 
-### Implementation
-- Added a HashMap-based incident lookup index.
-- Implemented incident retrieval using unique IDs.
-- Prevented duplicate incident IDs.
-- Added ID existence checking.
-- Synchronized additions and removals between the ArrayList and HashMap.
-- Added a clear operation to remove all incidents.
+### Features
+- Insert incidents into the BST.
+- Retrieve incidents by ID.
+- Reject duplicate IDs.
+- Remove incidents.
+- Perform inorder, preorder, and postorder traversals.
+- Calculate tree size and height.
+- Check whether the tree is empty.
+- Maintain consistency with the existing incident collection.
 
-### Automated Testing
-The IncidentCollectionTest class contains 32 passing tests covering the existing collection functionality and new HashMap behavior.
+### Testing
+The project includes automated tree tests and regression tests. The complete test suite passed with 104 tests.
 
-### Performance Evaluation
-Compared HashMap retrieval against sequential searching using:
-- 100 incidents
-- 500 incidents
-- 1,000 incidents
-- 5,000 incidents
-- 10,000 incidents
+### Performance Investigation
+The BST performance experiment compares ascending, descending, and randomized insertion orders using five input sizes and three trials.
 
-Both successful and unsuccessful searches were measured across three trials.
+Performance evidence:
+- `docs/CyberTrack_Tree_Performance.csv`
+- `docs/CyberTrack_Tree_Height_Chart.png`
+- `docs/CyberTrack_Tree_Search_Performance_Chart.png`
 
-### Performance Files
-- `CyberTrack_HashMap_Performance.csv`
-- `CyberTrack_HashMap_Performance.png`
-- `IncidentRetrievalBenchmark.java`
+### Analysis
+The experiment demonstrates that insertion order affects BST height and search performance. Randomized insertion produced much shorter trees than ascending or descending insertion.
 
-### Documentation
-- `Milestone6Requirement.md`
-- `Milestone6StructureDesign.md`
-- `Milestone6PerformanceResults.md`
-- `Milestone6ComplexityAnalysis.md`
-
-### Conclusion
-The performance results showed that HashMap retrieval was faster than sequential searching in all tested conditions. This makes HashMap a suitable lookup structure for CyberTrack.
+See `docs/CyberTrack_Milestone7_Performance_Complexity_Analysis_With_Test_Evidence.docx` for the full analysis.
